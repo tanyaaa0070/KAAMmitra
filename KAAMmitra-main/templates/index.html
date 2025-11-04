@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAAMmitra - Your Trusted Work Partner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="notification" id="notification">
+        <p>Welcome to KAAMmitra Platform!</p>
+    </div>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login to KAAMmitra</h2>
+            <div class="demo-credentials">
+                <h4>Demo Login Credentials:</h4>
+                <p><strong>Client:</strong> client@kaammitra.com / client123</p>
+                <p><strong>Worker:</strong> worker@kaammitra.com / worker123</p>
+                <p><strong>Admin:</strong> admin@kaammitra.com / admin123 (From Database)</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login</button>
+                <div style="text-align: center; margin-top: 15px;">
+                    <p>Don't have an account? <a href="#" style="color: var(--primary);" onclick="showSignup(); return false;">Sign Up</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Create Your Account</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">Join thousands of satisfied users on KAAMmitra</p>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name *</label>
+                    <input type="text" class="form-control" id="signupName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address *</label>
+                    <input type="email" class="form-control" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPhone">Phone Number *</label>
+                    <input type="tel" class="form-control" id="signupPhone" placeholder="+91XXXXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupType">I want to *</label>
+                    <select class="form-control" id="signupType" required>
+                        <option value="">Select an option</option>
+                        <option value="client">Hire skilled workers (Client)</option>
+                        <option value="worker">Provide services (Worker)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password *</label>
+                    <input type="password" class="form-control" id="signupPassword" placeholder="Create a strong password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password *</label>
+                    <input type="password" class="form-control" id="signupConfirmPassword" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+                <div style="text-align: center; margin-top: 15px;">
+                    <p>Already have an account? <a href="#" style="color: var(--primary);" onclick="showLogin(); return false;">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('forgotPasswordModal')">&times;</span>
+            <h2>Reset Password</h2>
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label for="resetEmail">Email Address</label>
+                    <input type="email" class="form-control" id="resetEmail" placeholder="Enter your email" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Send Reset Link</button>
+            </form>
+        </div>
+    </div>
+    <div class="modal" id="emailVerificationModal">
+         <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('emailVerificationModal')">&times;</span>
+            <h2>Verify Your Email</h2>
+            <form id="emailVerificationForm">
+                <div class="form-group">
+                    <label for="verificationCode">Verification Code</label>
+                    <input type="text" class="form-control" id="verificationCode" placeholder="Enter 6-digit code" maxlength="6" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Verify Email</button>
+            </form>
+        </div>
+    </div>
+
+    <header>
+        <div class="container header-container">
+            <a href="/" class="logo" style="text-decoration: none;">
+                <i class="fas fa-handshake"></i>
+                <span>KAAMmitra</span>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="active" onclick="showHomePage()">Home</a>
+                <a href="#features" onclick="showHomePage()">Features</a>
+                <a href="#dashboard" id="dashboardLink" class="hidden" onclick="showDashboard()">Dashboard</a>
+            </nav>
+            <div class="auth-buttons" id="authButtons">
+                 <a href="#" class="btn btn-secondary" id="loginBtn" onclick="openLogin('any'); return false;">Login</a>
+                <a href="#" class="btn" id="signupBtn" onclick="showSignup(); return false;">Sign Up</a>
+            </div>
+            <div class="user-profile-btn hidden" id="userProfile">
+                <img src="https://avatar.iran.liara.run/public/3" alt="User" id="userAvatar">
+                <span id="userName">User</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <main id="mainContent">
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>KAAMmitra</h1>
+                <h2>Your Trusted Work Partner</h2>
+                <p>Connecting skilled workers with clients through a reliable and efficient platform. Find the right person for every job, or get connected with work opportunities.</p>
+                <div class="hero-buttons">
+                     <a href="#" class="btn" onclick="openLogin('client'); return false;">Book a Service</a>
+                    <a href="#" class="btn btn-secondary" onclick="openLogin('worker'); return false;">Become a Worker</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats" id="stats">
+             <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>1,245+</h3>
+                        <p>Active Users</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>487+</h3>
+                        <p>Verified Workers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>3,500+</h3>
+                        <p>Jobs Completed</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>4.8/5</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+             <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose KAAMmitra?</h2>
+                    <p>We provide a secure, efficient, and transparent platform for all your service needs</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Verified Workers</h3>
+                        <p>Every worker goes through a thorough background check and skill verification process to ensure quality and safety.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Ratings & Reviews</h3>
+                        <p>Transparent rating system helps you choose the best professionals based on real client feedback.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Skill Development</h3>
+                        <p>Workers can access free training materials and upskilling courses to improve their expertise.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Easy to Use</h3>
+                        <p>Simple and intuitive interface designed for seamless experience on all devices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard hidden" id="workerDashboard">
+             <div class="container">
+                <div class="dashboard-header">
+                    <h2>Worker Dashboard</h2>
+                    <p>Manage your profile, jobs, and portfolio</p>
+                </div>
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="switchTab('worker-profile')">Profile</button>
+                    <button class="tab-btn" onclick="switchTab('worker-verification')">Verification</button>
+                    <button class="tab-btn" onclick="switchTab('worker-jobs')">My Jobs</button>
+                    <button class="tab-btn" onclick="switchTab('worker-portfolio')">Skill Reels</button>
+                    <button class="tab-btn" onclick="switchTab('worker-ratings')">Ratings & Reviews</button>
+                </div>
+
+                <div class="tab-content active" id="worker-profile">
+                    <div class="profile-section">
+                        <h3>Profile Management</h3>
+                        <form id="workerProfileForm">
+                            <div class="profile-header">
+                                <img src="https://avatar.iran.liara.run/public/4" alt="Profile" class="profile-avatar" id="workerAvatar">
+                                <div>
+                                    <h2 id="workerNameDisplay">Worker Name</h2>
+                                    <p style="color: #666;" id="workerSkillsDisplay">No skills added yet.</p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="workerName">Full Name</label>
+                                <input type="text" class="form-control" id="workerName" value="">
+                            </div>
+                            <div class="form-group">
+                                <label for="workerPhone">Phone Number</label>
+                                <input type="tel" class="form-control" id="workerPhone" value="" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="workerEmail">Email</label>
+                                <input type="email" class="form-control" id="workerEmail" value="" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="workerLocation">Location</label>
+                                <input type="text" class="form-control" id="workerLocation" value="">
+                            </div>
+                            <div class="form-group">
+                                <label for="workerSkills">My Skills</label>
+                                <div id="workerSkillsCheckboxList" style="max-height: 150px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; border-radius: 4px;">
+                                    </div>
+                                <small>Select all that apply.</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="workerBio">About Me</label>
+                                <textarea class="form-control" id="workerBio" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="worker-verification">
+                    <div class="profile-section">
+                        <h3>Identity & Skill Verification</h3>
+                        <p style="margin-bottom: 20px; color: #666;">Upload your documents for verification. All information is kept confidential.</p>
+                        
+                        <div class="verification-status" id="verificationStatusDisplay" style="background: #e3f2fd; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                            </div>
+
+                        <h4 style="margin: 20px 0 15px;">Identity Documents</h4>
+                        <div class="document-upload-area">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #999; margin-bottom: 15px;"></i>
+                            <p>Click to upload or drag and drop</p>
+                            <p style="font-size: 0.9rem; color: #666;">Aadhaar Card, PAN Card, or Driving License</p>
+                            <label class="file-upload-label" style="margin-top: 10px;">
+                                <i class="fas fa-file-upload"></i> Choose File
+                                <input type="file" accept="image/*,application/pdf" onchange="handleDocumentUpload(event)">
+                            </label>
+                        </div>
+                         <p id="verificationDocUrl" style="margin-top: 10px;"></p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="worker-jobs">
+                    <h3 style="margin-bottom: 20px;">My Assigned Jobs</h3>
+                    <div id="jobAlertsList" style="text-align: center;">
+                        </div>
+                </div>
+
+                <div class="tab-content" id="worker-portfolio">
+                    <div class="profile-section">
+                        <h3>Skill Reels (Portfolio)</h3>
+                        <p style="margin-bottom: 20px; color: #666;">Showcase your work with photos and videos</p>
+                        
+                        <label class="file-upload-label">
+                            <i class="fas fa-plus-circle"></i> Add New Reel
+                            <input type="file" accept="image/*,video/*" multiple onchange="handleReelUpload(event)">
+                        </label>
+
+                        <div class="skill-reels-grid" id="skillReelsGrid" style="margin-top: 20px; text-align: center;">
+                            </div>
+                    </div>
+                </div>
+
+                 <div class="tab-content" id="worker-upskilling">
+                     <div class="profile-section">
+                        <h3>Upskilling Corner</h3>
+                        <p style="margin-bottom: 20px; color: #666;">Enhance your skills with our curated video tutorials and micro-courses</p>
+                        <div class="video-grid" id="upskillingVideos">
+                            <p>Upskilling content coming soon!</p>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="worker-ratings">
+                    <div class="rating-summary">
+                        <h3 style="text-align: center; margin-bottom: 20px;">Overall Rating</h3>
+                        <div class="rating-number" id="workerRatingNumber">0.0</div>
+                        <div class="rating-stars" id="workerRatingStars">...</div>
+                        <p style="text-align: center; color: #666;" id="workerRatingCount">Based on 0 reviews</p>
+                    </div>
+
+                    <h3 style="margin-bottom: 20px;">Recent Reviews</h3>
+                    <div id="workerReviewsList" style="text-align: center;">
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard hidden" id="clientDashboard">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Client Dashboard</h2>
+                    <p>Manage your projects and find skilled workers</p>
+                </div>
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="switchTab('browse-services')">Browse Workers</button>
+                    <button class="tab-btn" onclick="switchTab('my-projects')">My Projects</button>
+                    <button class="tab-btn" onclick="switchTab('post-job')">Post a Job</button>
+                </div>
+
+                <div class="tab-content active" id="browse-services">
+                     <div class="card-grid" id="servicesGrid" style="text-align: center;">
+                        </div>
+                </div>
+
+                <div class="tab-content" id="my-projects">
+                    <div class="table-container">
+                        <h3 style="margin-bottom: 20px;">Your Posted Jobs</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Worker Assigned</th>
+                                    <th>Posted Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientProjectsTable">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="post-job">
+                     <div class="profile-section">
+                        <h3 style="margin-bottom: 20px;">Post a New Job</h3>
+                        <form id="postJobForm">
+                            <div class="form-group">
+                                <label for="jobCategory">Category *</label>
+                                <select class="form-control" id="jobCategory" required>
+                                    <option value="">Select Category...</option>
+                                    </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobLocation">Location *</label>
+                                <input type="text" class="form-control" id="jobLocation" placeholder="Enter job location" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobDescription">Job Description *</label>
+                                <textarea class="form-control" id="jobDescription" placeholder="Describe the work you need done..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobBudget">Budget (₹) *</label>
+                                <input type="number" class="form-control" id="jobBudget" placeholder="Enter your budget" required>
+                            </div>
+                            <button type="submit" class="btn">Post Job</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard hidden" id="adminDashboard">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Admin Dashboard</h2>
+                    <p>Manage users and verify worker profiles</p>
+                </div>
+
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h3 id="statTotalUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="statVerifiedWorkers">0</h3>
+                        <p>Verified Workers</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="statClients">0</h3>
+                        <p>Clients</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="statPendingVerifications">0</h3>
+                        <p>Pending Verifications</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="switchTab('admin-verification')">Verification Panel</button>
+                    <button class="tab-btn" onclick="switchTab('admin-users')">All Users</button>
+                </div>
+
+                <div class="tab-content" id="admin-users">
+                     <div class="table-container">
+                        <h3 style="margin-bottom: 20px;">User Management</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminUsersTable">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content active" id="admin-verification">
+                    <h3 style="margin-bottom: 20px;">Worker Verification Requests</h3>
+                     <div id="verificationList" style="text-align: center;">
+                        </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
